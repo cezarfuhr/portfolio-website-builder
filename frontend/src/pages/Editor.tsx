@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import { usePortfolioStore } from '@/stores/portfolioStore';
 import { SectionEditor } from '@components/DragDrop/SectionEditor';
+import { PortfolioRenderer } from '@components/PortfolioRenderer';
 import { Section } from '@types/index';
 import { FiSave, FiArrowLeft, FiEye } from 'react-icons/fi';
 import { toast } from 'react-toastify';
@@ -94,17 +95,10 @@ export const Editor: React.FC = () => {
                 </EmptySubtext>
               </EmptyPreview>
             ) : (
-              sections
-                .filter((s) => s.visible)
-                .sort((a, b) => a.order - b.order)
-                .map((section) => (
-                  <PreviewSection key={section.id}>
-                    <SectionType>{section.type}</SectionType>
-                    <SectionContent>
-                      <pre>{JSON.stringify(section.content, null, 2)}</pre>
-                    </SectionContent>
-                  </PreviewSection>
-                ))
+              <PortfolioRenderer
+                portfolio={{ ...currentPortfolio, sections }}
+                preview={true}
+              />
             )}
           </PreviewContent>
         </Preview>

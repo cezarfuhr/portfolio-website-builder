@@ -9,6 +9,7 @@ import authRoutes from './routes/authRoutes';
 import portfolioRoutes from './routes/portfolioRoutes';
 import templateRoutes from './routes/templateRoutes';
 import publicRoutes from './routes/publicRoutes';
+import uploadRoutes from './routes/uploadRoutes';
 import { errorHandler, notFound } from './middlewares/errorHandler';
 
 const app: Application = express();
@@ -55,6 +56,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/portfolios', portfolioRoutes);
 app.use('/api/templates', templateRoutes);
 app.use('/api/public', publicRoutes);
+app.use('/api/upload', uploadRoutes);
 
 // 404 handler
 app.use(notFound);

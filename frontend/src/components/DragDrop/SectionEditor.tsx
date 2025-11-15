@@ -4,6 +4,7 @@ import { HTML5Backend } from 'react-dnd-html5-backend';
 import styled from 'styled-components';
 import { Section } from '@types/index';
 import { DraggableSection } from './DraggableSection';
+import { SectionEditorModal } from '@components/SectionEditors/SectionEditorModal';
 import { FiPlus } from 'react-icons/fi';
 
 interface SectionEditorProps {
@@ -36,6 +37,13 @@ export const SectionEditor: React.FC<SectionEditorProps> = ({
 
   const handleEdit = (section: Section) => {
     setEditingSection(section);
+  };
+
+  const handleSaveSection = (updatedSection: Section) => {
+    const newSections = sections.map((s) =>
+      s.id === updatedSection.id ? updatedSection : s
+    );
+    onUpdateSections(newSections);
   };
 
   const handleDelete = (sectionId: string) => {
@@ -93,6 +101,14 @@ export const SectionEditor: React.FC<SectionEditorProps> = ({
               />
             ))}
           </SectionsList>
+        )}
+
+        {editingSection && (
+          <SectionEditorModal
+            section={editingSection}
+            onSave={handleSaveSection}
+            onClose={() => setEditingSection(null)}
+          />
         )}
       </Container>
     </DndProvider>

@@ -7,6 +7,8 @@ import { Login } from '@pages/Login';
 import { Register } from '@pages/Register';
 import { Dashboard } from '@pages/Dashboard';
 import { Editor } from '@pages/Editor';
+import { Templates } from '@pages/Templates';
+import { PublicPortfolio } from '@pages/PublicPortfolio';
 import { GlobalStyles } from '@styles/GlobalStyles';
 
 const PrivateRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -43,6 +45,15 @@ function App() {
             </PrivateRoute>
           }
         />
+        <Route
+          path="/templates"
+          element={
+            <PrivateRoute>
+              <Templates />
+            </PrivateRoute>
+          }
+        />
+        <Route path="/portfolio/:slug" element={<PublicPortfolio />} />
         <Route path="/" element={<Navigate to="/dashboard" />} />
       </Routes>
       <ToastContainer

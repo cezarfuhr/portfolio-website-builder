@@ -118,6 +118,40 @@ class ApiService {
     const response = await this.api.get(`/public/portfolio/${slug}`);
     return response.data;
   }
+
+  // Upload endpoints
+  async uploadImage(file: File) {
+    const formData = new FormData();
+    formData.append('image', file);
+
+    const response = await this.api.post('/upload/image', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return response.data;
+  }
+
+  async uploadMultipleImages(files: File[]) {
+    const formData = new FormData();
+    files.forEach((file) => {
+      formData.append('images', file);
+    });
+
+    const response = await this.api.post('/upload/images', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return response.data;
+  }
+
+  async deleteImage(publicId: string) {
+    const response = await this.api.delete('/upload/image', {
+      data: { publicId },
+    });
+    return response.data;
+  }
 }
 
 export default new ApiService();
